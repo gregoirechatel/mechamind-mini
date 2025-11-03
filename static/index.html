@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Générateur de prénom IA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd166, #06d6a0);
+      color: #222;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      text-align: center;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #073b4c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #118ab2;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 Générateur de prénom IA</h1>
+  <p>Entre une lettre :</p>
+  <input id="letter" type="text" maxlength="1" placeholder="A">
+  <button onclick="generateName()">Générer</button>
+  <div id="result"></div>
+
+  <script>
+    async function generateName() {
+      const letter = document.getElementById("letter").value.trim();
+      const resultDiv = document.getElementById("result");
+
+      if (!letter) {
+        resultDiv.innerText = "⚠️ Entrez une lettre.";
+        return;
+      }
+
+      resultDiv.innerText = "⏳ Génération en cours...";
+
+      try {
+        const response = await fetch(`/api/name?letter=${letter}`);
+        const data = await response.json();
+
+        if (response.ok) {
+          resultDiv.innerText = `💡 Prénom généré : ${data.name}`;
+        } else {
+          resultDiv.innerText = "❌ Erreur : " + data.detail;
+        }
+      } catch (err) {
+        resultDiv.innerText = "🚨 Erreur de connexion au serveur.";
+      }
+    }
+  </script>
+</body>
+</html>
